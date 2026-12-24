@@ -1,51 +1,42 @@
 # RenewExit
 
-A free, privacy-first iPhone app for manually tracking subscriptions and free trials.
+**Know what renews. Know what it costs. Know how to leave.**
+
+A free, privacy-first iPhone app for manually tracking subscriptions, free trials, and structured cancellation plans.
 
 **[Download on the App Store](https://apps.apple.com/tr/app/renewexit/id6783497676?l=tr)**
 
-**Source code is currently private.** This repository is a public product showcase.
+> Public product showcase. Production source code is currently private.
 
 <p>
-  <img src="assets/renewexit-subscriptions.webp" alt="RenewExit subscriptions screen showing monthly and annual plans, a free trial, and an estimated monthly cost. The interface shown is in Turkish." width="300">
+  <img src="assets/renewexit-subscriptions.webp" alt="RenewExit subscriptions screen showing monthly and annual plans, a free trial, and an estimated monthly cost. Interface shown in Turkish." width="250">
+  &nbsp;&nbsp;
+  <img src="assets/renewexit-exit-result.jpg" alt="RenewExit Exit Plan flow recording cancellation outcome: cancelled or paused, kept, or finish later." width="250">
+  &nbsp;&nbsp;
+  <img src="assets/renewexit-exit-timeline.jpg" alt="RenewExit Exit Plan timeline tracking Goal, Route, Result, and Access End date." width="250">
 </p>
 
 ## Why RenewExit
 
-Subscriptions and free trials come with renewal dates and cancellation steps that are easy to lose track of. RenewExit brings those details together so users can understand what is coming up and plan their next action.
+Most subscription trackers stop at reminding you that a charge is coming. RenewExit pairs renewal tracking with **Exit Plans**—a guided, four-step cancellation workflow (`Goal → Route → Result → Access end`) so you know both when a plan renews and exactly how to leave it.
 
 ## Key features
 
-- Manually track subscriptions and free trials.
-- Review upcoming renewals and estimated subscription costs.
-- Set local reminders for dates that matter.
-- Use Exit Plans to organize cancellation paths and next steps.
+- **Manual subscription & trial tracking:** Record monthly/annual plans and free trials with estimated monthly cost rollups.
+- **Guided Exit Plans:** Choose how a service is managed (App Store, web/provider, or manual guidance), record the outcome (*cancelled/paused*, *kept*, or *finish later*), and track access until the final end date.
+- **Local renewal reminders:** Schedule on-device reminders ahead of renewal or trial expiration dates.
 
-## Privacy by design
+## Product & engineering decisions
 
-- Local-first storage for the subscription and trial records you enter.
-- No account required.
-- No bank access or email scanning.
-- No automatic subscription detection.
-- Local reminders, under your control.
-
-## Product decisions and tradeoffs
-
-- **Manual tracking:** avoids requiring access to financial accounts or email. Users are responsible for entering and keeping their records up to date.
-- **Clear cancellation boundaries:** RenewExit supports planning; it does not automatically cancel subscriptions. Users complete cancellation with the relevant provider.
-- **Completely free:** the product is available without a paid tier.
-- **Renewal and exit planning:** upcoming dates and Exit Plans help users understand both when a plan renews and how to leave it.
+- **Monthly cost normalization:** Annual commitments are normalized to monthly equivalents alongside monthly plans, while free trials are tracked separately so active estimates reflect real recurring spend (e.g., `₺119,99 + ₺179,99 + (₺899,99 ÷ 12) = ₺374,98/mo` in the first screenshot, with the active free trial excluded from the paid total).
+- **Explicit cancellation boundaries:** RenewExit models the exit workflow and keeps a clear timeline of decisions and access-end dates, but never claims to cancel subscriptions automatically—the user completes cancellation directly with the provider.
+- **Manual tracking over credential scraping:** Requiring manual entry avoids bank connections, email inbox scanning, and third-party aggregators.
+- **Local-first & zero accounts:** All records and reminders stay on-device in `SwiftData`, with no sign-in, cloud sync, or paid tier.
 
 ## Built with
 
-Swift, SwiftUI, and SwiftData.
+Swift · SwiftUI · SwiftData · UserNotifications
 
 ## Availability
 
-RenewExit is available for iPhone and is completely free.
-
-[View RenewExit on the App Store](https://apps.apple.com/tr/app/renewexit/id6783497676?l=tr).
-
-## Source availability
-
-Production source code is currently private. This repository contains only this README and an approved product screenshot; it does not include application source code or build files.
+Completely free for **iPhone** on the [App Store](https://apps.apple.com/tr/app/renewexit/id6783497676?l=tr).
